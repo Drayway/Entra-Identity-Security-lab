@@ -346,11 +346,15 @@ Microsoft Entra ID sign-in logs were reviewed to analyze Jordan Davis's recent a
 
 The logs showed a successful Azure Portal sign-in along with an interrupted authentication event.
 
+<img width="2048" height="789" alt="Jordan Davis sign-in activity" src="https://github.com/user-attachments/assets/858e66c2-a6c9-4f5a-9db6-71dbc052dad7" />
+
 ### Authentication & MFA Analysis
 
-The successful authentication event was opened to examine how the identity satisfied its authentication requirements.
+The successful authentication event was opened to examine the authentication context associated with the sign-in.
 
 The authentication details showed that **multifactor authentication was required** and that the MFA requirement had been satisfied. The authentication policy applied to the sign-in was **Security Defaults**.
+
+<img width="873" height="1183" alt="Jordan Davis authentication and MFA details" src="https://github.com/user-attachments/assets/d608d16c-f712-4290-976d-72e69621813a" />
 
 This demonstrated that MFA was functioning as an additional authentication control within the lab environment.
 
@@ -365,11 +369,7 @@ Microsoft Entra ID reported the device as:
 - **Compliant: No**
 - **Managed: No**
 
-<img width="2048" height="789" alt="35-evidence(20261211-151138)" src="https://github.com/user-attachments/assets/858e66c2-a6c9-4f5a-9db6-71dbc052dad7" />
-
-
-<img width="861" height="799" alt="38-evidence(20261211-151252)" src="https://github.com/user-attachments/assets/2c91bec1-9e4a-4812-8869-95543360ae09" />
-
+<img width="861" height="799" alt="Jordan Davis device details" src="https://github.com/user-attachments/assets/2c91bec1-9e4a-4812-8869-95543360ae09" />
 
 The successful authentication from an unmanaged and noncompliant device provided additional context that warranted further investigation.
 
@@ -379,10 +379,7 @@ Location information associated with the authentication event was reviewed as an
 
 The sign-in was associated with **Edmond, Oklahoma, United States**.
 
-<img width="873" height="1183" alt="37-evidence(20261211-151238)" src="https://github.com/user-attachments/assets/d608d16c-f712-4290-976d-72e69621813a" />
-
-<img width="824" height="637" alt="39-evidence(20261211-151311)" src="https://github.com/user-attachments/assets/8fd3a0d6-9430-45f3-bb16-0e4269fd4d52" />
-
+<img width="824" height="637" alt="Jordan Davis sign-in location details" src="https://github.com/user-attachments/assets/8fd3a0d6-9430-45f3-bb16-0e4269fd4d52" />
 
 Location information alone does not establish that an authentication event is malicious. Instead, it can be evaluated alongside authentication method, device state, account privileges, historical activity, and other sign-in telemetry.
 
