@@ -4,9 +4,9 @@
 
 This project demonstrates a hands-on Microsoft Entra ID identity security environment designed to simulate common enterprise identity and access management scenarios.
 
-The lab focuses on the complete identity lifecycle: creating users and security groups, assigning access and administrative roles, reviewing authentication activity, investigating suspicious sign-ins, containing potentially compromised identities, removing unnecessary privileges, and validating remediation through Microsoft Entra audit and sign-in logs.
+The lab focuses on the complete identity lifecycle: creating users and security groups, assigning access and administrative roles, reviewing authentication activity, securely offboarding privileged users, investigating suspicious sign-ins, removing unnecessary privileges, and validating administrative and remediation actions through Microsoft Entra audit and sign-in logs.
 
-Rather than focusing only on configuration, the project demonstrates how identity controls can be investigated and used during a security incident.
+Rather than focusing only on configuration, the project demonstrates how identity controls support both secure user lifecycle management and identity-security investigations.
 
 ## Objectives
 
@@ -16,12 +16,12 @@ The objectives of this lab were to:
 - Create users representing different business functions
 - Implement security groups for role-based access
 - Assign administrative and security roles using least-privilege principles
-- Configure and validate multifactor authentication
+- Review and validate multifactor authentication through sign-in telemetry
 - Analyze Microsoft Entra ID sign-in activity
 - Review authentication, device, and location context
-- Investigate suspicious or potentially compromised identities
+- Perform privileged-user offboarding and identity-security investigation workflows
 - Contain accounts by revoking active sessions
-- Reset compromised credentials
+- Reset credentials as part of identity remediation
 - Remove unnecessary administrative privileges
 - Remove inappropriate group memberships
 - Validate security actions through Entra ID audit logs
@@ -51,13 +51,13 @@ Security groups were created to model departmental and privileged access, includ
 - `GRP-Operations`
 - `GRP-Security`
 
-Two identities were then used for deeper security investigation scenarios:
+Two identities were then used for deeper identity-management and security scenarios:
 
 ### Marcus Lee
 
-Marcus was used to demonstrate investigation and containment of a privileged identity. His environment included Helpdesk Administrator access and IT support group membership.
+Marcus was used to demonstrate a privileged-user offboarding workflow. His environment included Helpdesk Administrator access and IT support group membership.
 
-The scenario demonstrates how an administrator can investigate authentication activity, disable an identity, revoke active sessions, remove privileged access, remove group membership, and validate those changes through audit logs.
+The scenario demonstrates how an administrator can review authentication and access activity before offboarding, disable the identity, revoke active sessions, remove privileged access, remove group membership, and validate those changes through audit logs.
 
 ### Jordan Davis
 
@@ -85,9 +85,9 @@ Application & Resource Access
 ↓  
 Sign-in + Audit Logging  
 ↓  
-Security Investigation  
+Identity Review / Security Investigation  
 ↓  
-Containment & Remediation
+Offboarding / Containment / Remediation
 
 ## Phase 1 – Identity Environment Build
 
@@ -146,12 +146,6 @@ Security groups were created to organize access according to business responsibi
 <img width="1839" height="944" alt="11-evidence(20261211-134705)" src="https://github.com/user-attachments/assets/57f979c9-a35d-4c31-8234-6a9b9400d098" />
 
 
-
-
-
-
-
-
 ### Group Membership Assignment
 
 Users were assigned to security groups according to their simulated business responsibilities.
@@ -159,9 +153,6 @@ Users were assigned to security groups according to their simulated business res
 <img width="2030" height="912" alt="13-evidence(20261211-135056)" src="https://github.com/user-attachments/assets/32da08ed-2c40-48b5-8268-143d036869dc" />
 <img width="2012" height="859" alt="14-evidence(20261211-135157)" src="https://github.com/user-attachments/assets/c904d1da-e549-42f1-9c66-95f642ac3bec" />
 <img width="2048" height="698" alt="15-evidence(20261211-135824)" src="https://github.com/user-attachments/assets/8a38e9b4-d7e3-4803-a762-91183ec51b2c" />
-
-
-
 
 
 This demonstrates the use of group-based access rather than individually assigning permissions to every identity.
@@ -172,16 +163,16 @@ The environment follows a simplified access model:
 
 **User → Security Group → Role / Permission → Resource Access**
 
-Administrative privileges were managed separately from standard group membership. This allowed privileged access to be reviewed and removed independently during later security investigations.
+Administrative privileges were managed separately from standard group membership. This allowed privileged access to be reviewed and removed independently during later offboarding and security-remediation workflows.
 
 
-Phase 2 – Role-Based and Privileged Access
+## Phase 2 – Role-Based and Privileged Access
 
 After establishing the user and group structure, administrative roles were assigned to selected identities to simulate different levels of privileged access within Microsoft Entra ID.
 
 The purpose of these assignments was to create realistic identity-security scenarios where privileged access could later be investigated, contained, and removed.
 
-Marcus Lee – Helpdesk Administrator
+### Marcus Lee – Helpdesk Administrator
 
 Marcus Lee was assigned the Helpdesk Administrator role and added to the GRP-IT-Support security group.
 
@@ -189,15 +180,14 @@ The Helpdesk Administrator role provided Marcus with elevated help-desk capabili
 
 Marcus therefore had two forms of access:
 
-Administrative access: Helpdesk Administrator
+- **Administrative access:** Helpdesk Administrator
+- **Group-based access:** `GRP-IT-Support`
 
-Group-based access: GRP-IT-Support
-
-This distinction became important during the later security investigation because administrative privileges and group membership had to be reviewed and remediated separately.
+This distinction became important during Marcus's later offboarding because administrative privileges and group membership had to be reviewed and removed separately.
 
 Marcus was also used to generate privileged authentication and administrative activity within the lab. This provided activity that could later be reviewed through Microsoft Entra sign-in and audit logs.
 
-Jordan Davis – Security Reader
+### Jordan Davis – Security Reader
 
 Jordan Davis was assigned the Security Reader role and added to the GRP-Security security group.
 
@@ -205,22 +195,21 @@ The Security Reader role provided read-only visibility into security-related inf
 
 Jordan therefore had:
 
-Administrative access: Security Reader
-
-Group-based access: GRP-Security
+- **Administrative access:** Security Reader
+- **Group-based access:** `GRP-Security`
 
 This configuration represented a security-focused identity that required visibility into security information while maintaining limited administrative privileges.
 
-Least-Privilege Design
+### Least-Privilege Design
 
 The different role assignments demonstrate the principle of least privilege.
 
 Marcus received permissions appropriate for a simulated help-desk function, while Jordan received read-only security access appropriate for a security-focused role.
 
-These permissions also created the baseline necessary for the incident-response portion of the lab, where existing access was reviewed and removed as part of account containment and remediation.
+These permissions created the baseline for the later workflows: privileged-user offboarding for Marcus and identity-security investigation and remediation for Jordan.
 
 
-## Phase 3 – Marcus Lee Sign-In Investigation
+## Phase 3 – Marcus Lee Pre-Offboarding Sign-In & Access Review
 
 After establishing Marcus Lee as a privileged identity, authentication activity associated with the account was reviewed using Microsoft Entra ID sign-in logs.
 
@@ -255,16 +244,15 @@ Individual sign-in events were opened for deeper analysis to examine the authent
 <img width="881" height="882" alt="20-evidence(20261211-140649)" src="https://github.com/user-attachments/assets/db629e53-9d97-4028-ab11-30b3a8a2793b" />
 
 
-
 Reviewing the authentication details demonstrated how Microsoft Entra ID telemetry can be used to investigate activity associated with a privileged identity.
 
 ### Investigation Outcome
 
-Because Marcus possessed elevated administrative access, the identity was treated as potentially compromised for the purposes of the simulated incident-response scenario.
+Because Marcus possessed elevated administrative access, his authentication activity and assigned access were reviewed before the offboarding process began.
 
-The investigation therefore moved from **analysis** into **containment and remediation**.
+The review then moved into the **offboarding and access-removal** stage.
 
-The next phase demonstrates the actions taken to contain the identity, revoke access, and remove unnecessary privileges.
+The next phase demonstrates the actions taken to disable the identity, revoke existing sessions, and remove privileged and group-based access.
 
 ## Phase 4 – Marcus Lee Offboarding & Access Removal
 
@@ -277,19 +265,14 @@ Because Marcus had both **Helpdesk Administrator** privileges and membership in 
 The first offboarding action was to disable Marcus Lee's account, preventing additional interactive sign-ins using the identity.
 
 
-
 <img width="1440" height="945" alt="22-evidence(20261211-140944)" src="https://github.com/user-attachments/assets/843bee03-9e3e-4d6c-a5cc-22e4ce1ae0b2" />
-
 
 
 ### Revoke Existing Sign-In Sessions
 
 Existing sign-in sessions were revoked to invalidate active authentication sessions associated with the account.
 
-**📸 SCREENSHOT 2 GOES HERE**
-
 <img width="2048" height="244" alt="23-evidence(20261211-141002)" src="https://github.com/user-attachments/assets/63691959-fcec-4bb7-92ea-55ceb60dcc1d" />
-
 
 
 Microsoft Entra ID confirmed that Marcus Lee's sign-in sessions were successfully revoked.
@@ -300,13 +283,9 @@ Marcus had previously been assigned the **Helpdesk Administrator** role as part 
 
 During offboarding, this role assignment was removed so the identity no longer retained privileged administrative access.
 
-**📸 SCREENSHOT 3 GOES HERE**
-
 <img width="2048" height="157" alt="24-evidence(20261211-141035)" src="https://github.com/user-attachments/assets/769c49e8-7275-4c87-9e97-75aabd9007a7" />
 
 <img width="1999" height="790" alt="25-evidence(20261211-141042)" src="https://github.com/user-attachments/assets/7e8a8e86-fd58-46ee-a640-722d7c939883" />
-
-
 
 
 ### Remove Group-Based Access
@@ -339,10 +318,6 @@ A subsequent sign-in attempt using the offboarded account was blocked.
 <img width="876" height="1006" alt="33-evidence(20261211-145816)" src="https://github.com/user-attachments/assets/149f1c19-be17-444b-9ec4-8c347e9fc7af" />
 
 
-
-
-
-
 This provided additional validation that the account was no longer available for normal authentication.
 
 ### Offboarding Outcome
@@ -371,27 +346,11 @@ Microsoft Entra ID sign-in logs were reviewed to analyze Jordan Davis's recent a
 
 The logs showed a successful Azure Portal sign-in along with an interrupted authentication event.
 
-**📸 SCREENSHOT 1 GOES HERE**
-
-`01-jordan-signin-activity.png`
-
-```md
-![Jordan Davis sign-in activity](screenshots/05-jordan-incident/01-jordan-signin-activity.png)
-```
-
 ### Authentication & MFA Analysis
 
 The successful authentication event was opened to examine how the identity satisfied its authentication requirements.
 
 The authentication details showed that **multifactor authentication was required** and that the MFA requirement had been satisfied. The authentication policy applied to the sign-in was **Security Defaults**.
-
-**📸 SCREENSHOT 2 GOES HERE**
-
-`02-jordan-authentication-details.png`
-
-```md
-![Jordan Davis authentication details](screenshots/05-jordan-incident/02-jordan-authentication-details.png)
-```
 
 This demonstrated that MFA was functioning as an additional authentication control within the lab environment.
 
@@ -405,8 +364,6 @@ Microsoft Entra ID reported the device as:
 - Microsoft Edge
 - **Compliant: No**
 - **Managed: No**
-
-**📸 SCREENSHOT 3 GOES HERE**
 
 <img width="2048" height="789" alt="35-evidence(20261211-151138)" src="https://github.com/user-attachments/assets/858e66c2-a6c9-4f5a-9db6-71dbc052dad7" />
 
@@ -422,12 +379,9 @@ Location information associated with the authentication event was reviewed as an
 
 The sign-in was associated with **Edmond, Oklahoma, United States**.
 
-**📸 SCREENSHOT 4 GOES HERE**
-
 <img width="873" height="1183" alt="37-evidence(20261211-151238)" src="https://github.com/user-attachments/assets/d608d16c-f712-4290-976d-72e69621813a" />
 
 <img width="824" height="637" alt="39-evidence(20261211-151311)" src="https://github.com/user-attachments/assets/8fd3a0d6-9430-45f3-bb16-0e4269fd4d52" />
-
 
 
 Location information alone does not establish that an authentication event is malicious. Instead, it can be evaluated alongside authentication method, device state, account privileges, historical activity, and other sign-in telemetry.
@@ -454,8 +408,6 @@ After reviewing Jordan Davis's authentication, device, location, and access cont
 
 Jordan's existing sign-in sessions were revoked to invalidate active authentication sessions associated with the account.
 
-**📸 SCREENSHOT 5 GOES HERE**
-
 <img width="2048" height="476" alt="40-evidence(20261211-151448)" src="https://github.com/user-attachments/assets/4566c77f-2146-49b4-846e-794ba0751f59" />
 
 
@@ -466,9 +418,7 @@ The account password was reset as part of the remediation process.
 Resetting the credentials ensured that the previous password could no longer be used to authenticate to the account.
 
 
-
 <img width="334" height="165" alt="41-evidence(20261211-151557)" src="https://github.com/user-attachments/assets/e9f1aaa3-f4a5-441a-b573-157bcc74c399" />
-
 
 
 ### Remove Security Reader Privileges
@@ -476,7 +426,6 @@ Resetting the credentials ensured that the previous password could no longer be 
 Jordan had previously been assigned the **Security Reader** administrative role.
 
 The role was removed during remediation to eliminate the identity's security-related administrative access.
-
 
 
 <img width="453" height="262" alt="43-evidence(20261211-151718)" src="https://github.com/user-attachments/assets/fe75f5e2-e52d-46b9-b35a-e28fc9571535" />
@@ -489,14 +438,11 @@ Jordan was also removed from the `GRP-Security` security group.
 This addressed the group-based access associated with the identity in addition to the direct administrative role assignment.
 
 
-
-
 <img width="1822" height="842" alt="45-evidence(20261211-151816)" src="https://github.com/user-attachments/assets/e6272e86-2886-4883-ade9-3902e258330e" />
 
 ### Remediation Validation
 
 Jordan's account permissions were reviewed again after remediation to confirm that the previous privileged access had been removed.
-
 
 
 <img width="2048" height="1113" alt="46-evidence(20261211-152438)" src="https://github.com/user-attachments/assets/0b2a5c8c-63ea-4fe8-9d48-435f9e63ab7c" />
@@ -528,8 +474,6 @@ Audit logs were reviewed to validate the administrative actions performed during
 
 The logs confirmed successful account-management activity, including the disabling of Marcus's account.
 
-**📸 SCREENSHOT 1 GOES HERE**
-
 <img width="1955" height="1138" alt="image" src="https://github.com/user-attachments/assets/a784c60b-7057-42ed-9279-e71af8a96551" />
 
 <img width="1978" height="1010" alt="image" src="https://github.com/user-attachments/assets/322b7cdc-be9b-42c9-bca1-e1e49cc62355" />
@@ -545,12 +489,9 @@ Audit logs were also reviewed following the Jordan Davis identity-security scena
 
 The logs confirmed successful credential-remediation activity, including an administrative password reset.
 
-**📸 SCREENSHOT 2 GOES HERE**
-
 <img width="1975" height="1110" alt="image" src="https://github.com/user-attachments/assets/ba2f1181-a670-4dab-8752-cbd487ea44bb" />
 
 <img width="1961" height="1024" alt="image" src="https://github.com/user-attachments/assets/b152135c-18e5-492e-aeb2-e3a764417ef1" />
-
 
 
 The **Reset password (by admin)** event was recorded with a **Success** status, confirming that the credential-remediation action was successfully processed by Microsoft Entra ID.
